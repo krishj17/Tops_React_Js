@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+    //alert("Welcome to JavaScript!")
+    const str = "Krish"
+    const n = 17
+    const age = 99
+    const height = null
+    const lucky = undefined
+
+    console.log(str, n, age, height, lucky)
+    console.log(typeof(str), typeof(n), typeof(age), typeof(height), typeof(lucky))
+
+    // Operators
+    const num1 = 50
+    const num2 = 2
+    console.log(num1+num2)
+    console.log(num1-num2)
+    console.log(num1*num2)
+    console.log(num1/num2)
+    console.log(10>20, 20>10)
+
+    let a=20, b=2
+    console.log(a>10 && b<5)
+
+    // if else
+    const num3 = -30
+    if(num3<0){ console.log("Negative") }
+    else if(num3==0){ console.log("Zero") }
+    else{ console.log("Positive") }
+
+    // switch
+    const day = 5
+    switch(day){
+        case 1:
+            console.log("Monday"); break;
+        case 2:
+            console.log("Tuesday"); break;
+        case 3:
+            console.log("Wednesday"); break;
+        case 4:
+            console.log("Thursday"); break;
+        case 5:
+            console.log("Friday"); break;
+        case 6:
+            console.log("Satday"); break;
+        case 7:
+            console.log("Sunday"); break;
+    }
+
+    // for loop
+    for (let i = 1; i <= 10; i++) {
+        console.log(i)
+    }
+
+    // while loop
+    let no = 1;
+    while(no<20){
+        if(no%2==0){
+            console.log(no)
+        }
+        no++;
+    }
+
+    // do{
+    //     no = prompt("Enter number >10: ")
+    // } while(no>10);
+
+
+    function greetUser(user){
+        console.log(`Hello, ${user}`)
+    }
+    greetUser("krish")
+
+
+    function sum(a, b){
+        return a+b;
+    }
+    console.log(sum(10,20))
+
+
+    let fruits = ["apple", "banana", "cherry"]
+    fruits.push("gwava")
+    fruits.shift()
+    console.log(fruits)
+
+    let arr = [10,20,30]
+    arr = arr.reduce((p,c)=>p+c)
+    console.log(arr)
+
+    let car = {
+        "brand": "toyota",
+        "model": "abc",
+        "year": 2006
+    }
+    console.log(car.brand, car.model)
+    car.year = 2008
+    car.color = "Red"
+    console.log(car)
+
+    
+</script>
+</html>
