@@ -1,0 +1,129 @@
+<!-- Link Object & Input: Create a form to capture a Title and URL. On submit, store
+these as an object {title, url} inside an array -->
+
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <title>Form</title>
+</head>
+<body class="container">
+    <div class="container row">
+        <h2 class="my-4 text-center text-primary">Social Bio Link <button class="btn btn-sm" id="mode">🌑</button></h2>
+        <div id="form-container" class="container">
+            <form >
+                <div class="mb-3 col-sm-10">
+                    <label for="title">Title: </label>
+                    <input type="text" name="title" id="title" class="form-control">
+                </div>
+                <div class="mb-3 col-sm-10">
+                    <label for="url">URL: </label>
+                    <input type="text" name="url" id="url" class="form-control">
+                    <p id="urlError" style="color: red;"></p>
+                </div>
+                <div>
+                    <button type="submit" id="submitBtn" class="btn btn-secondary">Submit</button>
+                </div>
+            </form>
+        </div>
+        <div id="links-container" class="container mt-4">
+
+            <div class="d-flex justify-content-between border border-2 rounded border-info p-2 m-2">
+                <div style="min-width: 0;">
+                    <div class="text-primary">
+                        Facebook
+                    </div>
+                    <div class="text-truncate">
+                        <a href="https://facebook.com">https://facebook.comwdcbw-hcbwhc0wbcw0cvwcwhivciwqhdcvwdphcivwcp 213</a>
+                    </div>
+                </div>
+                <div class="justify-content-center align-self-center">
+                    <button class=" btn btn-danger">Delete</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+<script>
+    const form = document.querySelector("form")
+    const urlError = document.querySelector("#urlError")
+    var arr = []
+    document.addEventListener("DOMContentLoaded", populateLinks)
+
+    document.querySelector("#mode").addEventListener("click", (e)=>{
+        let htmlTheme = document.querySelector("html");
+        if(htmlTheme.dataset.bsTheme == "light"){ 
+            htmlTheme.dataset.bsTheme = "dark"
+            e.target.innerHTML = "☀️"
+        } else {
+            htmlTheme.dataset.bsTheme = "light"
+            e.target.innerHTML = "🌑"
+        }
+    })
+
+    document.querySelector("#submitBtn").addEventListener("click", (e)=>{
+        e.preventDefault();
+        const formData = new FormData(form)
+        if (!formData.get("url").startsWith("https://")){
+            return urlError.innerHTML = "Invalid Url Format!"
+        }
+
+        arr.push({
+            "title": formData.get("title"),
+            "url": formData.get("url")
+        });
+        form.reset();
+        urlError.innerHTML = ""
+        localStorage.setItem("links", JSON.stringify(arr));
+        populateLinks();
+    })
+
+    
+    
+
+    function populateLinks(){
+        arr = []
+        const links = JSON.parse(localStorage.getItem("links"));
+        console.log(links)
+        const linksContainer = document.querySelector("#links-container");
+        linksContainer.innerHTML = ""
+        let str = "";
+        for(link of links){
+            arr.push(link) // store temporarily
+            str += `
+                <div class="d-flex justify-content-between border border-2 rounded border-info p-2 m-2">
+                    <div style="min-width: 0;">
+                        <div class="text-primary">
+                            ${link.title}
+                        </div>
+                        <div class="text-truncate">
+                            <a href="${link.url}">${link.url}</a>
+                        </div>
+                    </div>
+                    <div class="justify-content-center align-self-center">
+                        <button class=" btn btn-danger" onclick="deleteLink('${link.title}')">Delete</button>
+                    </div>
+                </div>
+            `;
+        }
+        linksContainer.innerHTML = str;
+    }
+
+    function deleteLink(linkTitle){
+        console.log(linkTitle)
+        arr = arr.filter((link, i)=>{
+            if(link.title != linkTitle){
+                return link
+            } 
+        })
+        console.log(arr)
+        localStorage.setItem("links", JSON.stringify(arr))
+        populateLinks()
+    }
+</script>
+</html>

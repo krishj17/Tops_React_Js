@@ -1,0 +1,18 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Center the body horizontally on the screen */
+    margin-right: auto;
+    margin-left: auto;
+}
+
+@media (min-width: 992px) {
+    body {
+        /* FIX 2: Added !important to override Bootstrap's .container rules */
+        max-width: 600px !important; 
+    }
+}

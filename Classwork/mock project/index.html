@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixTracker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 m-0">PixTracker</h1>
+        <div class="d-flex gap-2">
+            <button class="btn btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#filterBox">Filter</button>
+            <button class="btn btn-primary" data-bs-toggle="collapse" data-bs-target="#formBox">Add New Item</button>
+        </div>
+    </div>
+
+    <div class="collapse mb-3" id="filterBox">
+            <div class="card-box p-3">
+                <div id="filter_categories_container" class="d-flex flex-wrap gap-2">
+                    <button class="badge rounded-pill text-bg-primary tag-pill">All</button>
+                    <span class="badge rounded-pill text-bg-secondary tag-pill">Food</span>
+                    <span class="badge rounded-pill text-bg-secondary tag-pill">Travel</span>
+                    <span class="badge rounded-pill text-bg-secondary tag-pill">Bills</span>
+                    <span class="badge rounded-pill text-bg-secondary tag-pill">Salary</span>
+                </div>
+            </div>
+    </div>
+
+    <form class="collapse mb-4" id="formBox" method="post">
+        <div class="card-box p-4">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <input class="form-control" placeholder="Title" name="title" id="titleBox">
+            </div>
+            <div class="col-md-3">
+                <input class="form-control" type="number" placeholder="Amount" name="amount" id="amountBox"> 
+            </div>
+            <div class="col-md-5">
+                <select id="category_options_list" class="form-select" name="category">
+                    <option>Category</option>
+                </select>
+            </div>
+                <div class="col-md-6 d-flex gap-4 align-items-center">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="type" value="income">
+                        <label class="form-check-label">Income</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="type" value="expense">
+                        <label class="form-check-label">Expense</label>
+                    </div>
+                    <input type="hidden" name="date" id="dateBox">
+                </div>
+                <div class="col-12">
+                    <div class="border rounded p-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <strong>Split (optional)</strong>
+                            <button class="btn btn-sm btn-outline-primary" id="add_row_btn" type="button">+ Add Row</button>
+                        </div>
+                        <div id="split_container">
+                            <div class="split-row row g-2 mb-2">
+                                <div class="col-md-4">
+                                    <input class="form-control" placeholder="Person" name="person">
+                                </div>
+                                <div class="col-md-4">
+                                    <input class="form-control" type="number" placeholder="Paid" name="split_amount">
+                                </div>
+                                <div class="col-md-4">
+                                    <input class="form-control" placeholder="Balance" disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 d-flex gap-2 justify-content-end">
+                    <button id="save_item_btn" class="btn btn-success" type="submit">Save</button>
+                    <button id="update_item_btn" class="btn btn-warning d-none" type="button">Update</button>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="card-box p-3">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>Title</th><th>Category</th><th>Type</th><th>Amount</th><th>Date</th><th>Action</th></tr></thead>
+                <tbody id="transection_table_body">
+                    <tr class="income-row"><td>Salary</td><td>Salary</td><td>Income</td><td>₹20,000</td><td>15/05/26</td><td><button class="btn btn-sm btn-warning">Update</button> <button class="btn btn-sm btn-danger">Delete</button></td></tr>
+                    <tr class="expense-row"><td>Dinner</td><td>Food</td><td>Expense</td><td>₹1,200</td><td>15/05/26</td><td><button class="btn btn-sm btn-warning">Update</button> <button class="btn btn-sm btn-danger">Delete</button></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="row mt-4 g-3">
+        <div class="col-md-4">
+            <div class="card-box p-3 text-center">
+                <h6>Total Income</h6>
+                <h4 id="total_income">₹0</h4>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card-box p-3 text-center">
+                <h6>Total Expense</h6>
+                <h4 id="total_expense">₹0</h4>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card-box p-3 text-center">
+                <h6>Saved</h6>
+                <h4 id="total_saved">₹0</h4>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+<script src="script.js"></script>
+<script src="utils.js"></script>
+</html>
