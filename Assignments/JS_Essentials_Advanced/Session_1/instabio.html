@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="task7()">
+        Show Bio
+    </button>
+    <button id="task9">
+        Show Greeting
+    </button>
+
+    <h2 id="task10">Top 3 Food Apps</h2>
+</body>
+<script>
+    function task7(){
+        alert("Krish. YT")
+    }
+
+    let task9 = document.querySelector("#task9")
+    task9.addEventListener("click", ()=> alert("Hello from JS!"))
+
+    const task10 = document.querySelector("#task10")
+    window.onload = ()=>{
+        alert("Welcome to your Insta Bio-Link Page!")
+        task10.style.color = "green"
+    }
+
+    
+</script>
+</html>

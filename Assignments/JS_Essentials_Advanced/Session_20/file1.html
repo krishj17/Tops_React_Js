@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <fieldset>
+        <legend>Login Form</legend>
+        <form id="loginForm">
+            <input id="loginEmail" type="text" placeholder="Email">
+            <div id="emailErr" class="error"></div>
+            
+            <input id="loginPassword" type="password" placeholder="Password">
+            <div id="passErr" class="error"></div>
+            
+            <button id="loginBtn" type="button">Login</button>
+        </form>
+    </fieldset>
+
+    <fieldset>
+        <legend>Spotify Create Playlist</legend>
+        <form id="playlistForm">
+            <input id="playName" type="text" placeholder="Playlist Name">
+            <div id="playNameErr" class="error"></div>
+            
+            <textarea id="playDesc" placeholder="Description"></textarea>
+            <div id="playDescErr" class="error"></div>
+            
+            <button id="playBtn" type="button">Create</button>
+        </form>
+        <div id="playlistContainer"></div>
+    </fieldset>
+
+    <fieldset>
+        <legend>Zomato Add Review</legend>
+        <form id="reviewForm">
+            <textarea id="reviewText" placeholder="Write your restaurant review here..."></textarea>
+            <div id="reviewErr" class="error"></div>
+            
+            <input id="reviewRating" type="number" placeholder="Rating (1-5)">
+            <div id="ratingErr" class="error"></div>
+            
+            <button id="reviewBtn" type="button">Submit Review</button>
+        </form>
+        <div id="reviewContainer"></div>
+    </fieldset>
+
+    <fieldset>
+        <legend>Add Follower Checker</legend>
+        <form id="followerForm">
+            <input id="followerName" type="text" placeholder="Follower Name">
+            <div id="followerErr" class="error"></div>
+            
+            <button id="followerBtn" type="button">Add Follower</button>
+        </form>
+        <div id="followerContainer"></div>
+    </fieldset>
+
+</body>
+<script>
+document.querySelector("#loginBtn").addEventListener("click", () => {
+    const email = document.querySelector("#loginEmail").value;
+    const pass = document.querySelector("#loginPassword").value;
+    
+    document.querySelector("#emailErr").innerText = email === "" ? "Email cannot be empty" : "";
+    document.querySelector("#passErr").innerText = pass === "" ? "Password cannot be empty" : "";
+    
+    if (email !== "" && pass !== "") {
+        alert("Logged in successfully!");
+    }
+});
+
+
+const playlists = [];
+document.querySelector("#playBtn").addEventListener("click", () => {
+    const name = document.querySelector("#playName").value.trim();
+    const desc = document.querySelector("#playDesc").value.trim();
+    
+    document.querySelector("#playNameErr").innerText = name === "" ? "Playlist name required" : "";
+    document.querySelector("#playDescErr").innerText = desc === "" ? "Description required" : "";
+    
+    if (name !== "" && desc !== "") {
+        playlists.push({ name, desc });
+        document.querySelector("#playlistForm").reset();
+        
+        let str = "";
+        playlists.forEach(item => {
+            str += `<div class="card"><h4>${item.name}</h4><p>${item.desc}</p></div>`;
+        });
+        document.querySelector("#playlistContainer").innerHTML = str;
+    }
+});
+
+
+const reviews = [];
+document.querySelector("#reviewBtn").addEventListener("click", () => {
+    const review = document.querySelector("#reviewText").value.trim();
+    const rating = parseInt(document.querySelector("#reviewRating").value);
+    
+
+    document.querySelector("#reviewErr").innerText = review === "" ? "Review text cannot be blank!" : "";
+    document.querySelector("#ratingErr").innerText = (isNaN(rating) || rating < 1 || rating > 5) ? "Rating must be between 1 and 5!" : "";
+    
+    if (review !== "" && !isNaN(rating) && rating >= 1 && rating <= 5) {
+        reviews.push({ review, rating });
+        document.querySelector("#reviewForm").reset();
+        
+        let str = "";
+        reviews.forEach(item => {
+            str += `<div class="card"><p>${item.review}</p><small>Rating: ⭐${item.rating}</small></div>`;
+        });
+        document.querySelector("#reviewContainer").innerHTML = str;
+    }
+});
+
+
+const followers = [];
+function addFollower(name) {
+    if (name === null || name === undefined || name.trim() === "") {
+        document.querySelector("#followerErr").innerText = "Invalid, empty names not allowed!";
+        return;
+    }
+    
+    document.querySelector("#followerErr").innerText = "";
+    followers.push(name.trim());
+    document.querySelector("#followerForm").reset();
+    
+    let str = "";
+    followers.forEach(item => {
+        str += `<div class="card">${item}</div>`;
+    });
+    document.querySelector("#followerContainer").innerHTML = str;
+}
+
+document.querySelector("#followerBtn").addEventListener("click", () => {
+    const nameValue = document.querySelector("#followerName").value;
+    addFollower(nameValue);
+});
+</script>
+</html>

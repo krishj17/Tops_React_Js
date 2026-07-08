@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="t1"></div>
+    <div id="container"></div>
+</body>
+<script>
+    function createSpotifyButton(label, color){
+        return `<button label=${label} style='background-color: ${color}'>Hello</button>`
+    }
+    document.querySelector("#t1").innerHTML = createSpotifyButton("hello", "green")
+
+
+    function getGreeting(name){
+        return `hello ${name}`
+    }
+    console.log(getGreeting('krish'))
+
+
+    function getDiscountedPrice(price, discount){
+        return price -= price*discount/100
+    }
+    console.log(getDiscountedPrice(100, 20))
+
+
+    function formatFollowers(num) {
+        if (num >= 1000000) {
+            return `${(num / 1000000).toFixed(1)}M`; // Divide by 1M
+        } else if (num >= 1000) {
+            return `${(num / 1000).toFixed(1)}k`;    // Divide by 1k
+        } else {
+            return num.toString();
+        }
+    }
+    console.log(formatFollowers(2300000))
+
+
+    const formatFollowers2 = (count)=>{ 
+        if(count >= 1000) { 
+            return (count/1000).toFixed(1) + 'K'; 
+        } 
+        return count; 
+    }
+
+
+    function showMenuItem(name, price){
+        let div = document.createElement("div")
+        div.style = "border: 2px solid red; background-color: antiquewhite; padding: 10px; display: inline-block;"
+        div.innerHTML = `${name} - ${price}`
+        return div
+    }
+    [{name:'brush', price:200}, {name:'paste', price:300}].forEach((item)=> {
+        let node = showMenuItem(item.name, item.price)
+        console.log(node)
+        document.getElementById('container').appendChild(node)
+    })
+
+
+    const double = (x) => x * 2;
+    console.log(double(20))
+
+
+    function createPlaylistButton(songName, themeColor){
+        let btn = document.createElement("button")
+        btn.style = `background-color: ${themeColor};`
+        btn.innerHTML = `${songName}`
+        document.getElementById('container').appendChild(btn)
+    }
+    createPlaylistButton("hello", "green")
+    createPlaylistButton("moon", "red")
+    createPlaylistButton("sun", "yellow")
+
+</script>
+</html>

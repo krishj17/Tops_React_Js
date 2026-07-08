@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="greeting"></div>
+
+    <div>
+        <h3>Songs</h3>
+        <form>
+            <input type="text" name="song" id="songBox">
+            <button onclick="addSong()" type="button">Add Song</button>
+        </form>
+        <ul id="playlist"></ul>
+    </div>
+
+    <div>
+        <h3>New friend</h3>
+        <form>
+            <input type="text" name="name" id="nameBox">
+            <button onclick="addFriend()" type="button">Add Friend</button>
+        </form>
+        <ul id="friend-list"></ul>
+    </div>
+
+    <h2 id="offer"></h2>
+
+    <button onclick="changeMode(this)">Mode</button>
+
+    <input type="text" name="moodbox" placeholder="moodbox" onkeyup="changeMood(this)">
+
+    <div>
+        <h3>Now Playing</h3>
+        <div id="currentSong"></div>
+        <button onclick="changeSong()">Next</button>
+    </div>
+
+</body>
+<script>
+    document.getElementById('greeting').innerHTML = "Welcome to the IPL Fan Zone!"
+    document.getElementById('greeting').innerHTML = "Hello, welcome to your playlist!"
+
+
+    function addSong(){
+        const song = document.querySelector('#songBox').value
+        const ul = document.querySelector('#playlist')
+        const li = document.createElement('li')
+        li.innerHTML = song
+        ul.appendChild(li)
+    }
+
+
+    function addFriend(){
+        const name = document.querySelector('#nameBox').value
+        const ul = document.querySelector('#friend-list')
+        const li = document.createElement('li')
+        li.innerHTML = name
+        ul.appendChild(li)
+    }
+
+
+    const h2 = document.querySelector('#offer')
+    h2.textContent = "Flat 50% Off on Zomato Today!"
+    h2.style.color = "red"
+
+
+    function changeMode(e){
+        document.querySelector('body').style.backgroundColor="black"
+        e.style.color = "white"
+        e.style.backgroundColor = "darkgrey"
+    }
+
+    function changeMood(e){
+        document.querySelector('body').style.backgroundColor=e.value
+    }
+
+    const songs = ["hello", "walker", "marshtide"]
+    function changeSong(){
+        const currentSong = document.querySelector('#currentSong')
+        if(currentSong.textContent){
+            currentSong.textContent = songs[songs.indexOf(currentSong.textContent)+1]
+        } else {
+            currentSong.textContent = songs[0]
+        }
+    }
+</script>
+</html>

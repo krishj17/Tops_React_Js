@@ -1,0 +1,3 @@
+Stack trace is a javascript textual report generated automatically by the js engine whenever an error occures.
+You can view it in the console of the browser. Stack trace provides linear path the machine took and also provides the 
+line and the file info where the error occured, allowing developers to pinpoint the issue.

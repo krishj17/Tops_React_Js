@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+
+class Playlist {
+    constructor(name, songs){
+        this.name = name;
+        this.songs = songs;
+    }
+    displayPlaylist(){
+        console.log("Songs: ", this.songs)      
+    }
+    getSongCount(){
+        console.log("Songs Count: ", this.songs.length)
+    }
+    addSong(songName){
+        this.songs.push(songName);
+        console.log("Song added, Updated playlist: ", this.songs)
+    }
+}
+const playlist = new Playlist("Chill Vibes", ["abc", "xyz", "pqr"])
+console.log(playlist)
+playlist.displayPlaylist()
+playlist.getSongCount()
+playlist.addSong("mno")
+playlist.addSong("jkl")
+
+
+class FlipkartProduct {
+    constructor(title, price, rating){
+        this.title = title,
+        this.price = price,
+        this.rating = rating
+    }
+    getDiscountedPrice(discountPercent){
+        console.log("Final price after discount: ", this.price - (this.price * discountPercent / 100))
+    }
+    showProductInfo(){
+        console.log(`${this.title} - ₹${this.price} - ${this.rating}⭐`)
+    }
+}
+const product = new FlipkartProduct("Brush", 100, 4)
+product.getDiscountedPrice(10)
+product.showProductInfo()
+
+
+class Movie {
+    constructor(title, genre){
+        this.title = title,
+        this.genre = genre 
+    }
+    display(){
+        console.log(this.title + ' - ' + this.genre);
+    }
+}
+const movie = new Movie("abc", "xyz")
+movie.display()
+
+</script>
+</html>

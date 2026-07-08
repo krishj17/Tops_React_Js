@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+function formatWelcomeMessage(userName, followers){
+    return `Hello ${userName}, you have ${followers} followers!`
+}
+console.log(formatWelcomeMessage('harsh', 3000))
+
+
+function playlistDisplay(userName, playlistCount){
+    return `Hello, ${userName}! You have ${playlistCount} playlists`
+}
+console.log(playlistDisplay('harsh', 300))
+
+
+function getDeliveryDetails(address='Ahmedabad', paymentMethod='UPI'){
+    return `Address: ${address} | Payment Method: ${paymentMethod}`
+}
+console.log(getDeliveryDetails())
+
+
+function orderFood(item, quantity = 1){
+    return `You ordered ${quantity} ${item}`
+}
+console.log(orderFood('Pasta'))
+
+
+const order = { item: 'Pizza', price: 350, user: 'Amit' }
+const {item, price} = order
+console.log(item, price)
+
+
+const movie = { title: 'Jawan', rating: 4.5, genre: 'Action' }
+const {title, rating} = movie;
+console.log(`Movie: ${title}, Rating: ${rating}`)
+
+
+const cricketFans = ['Virat', 'Rohit']; 
+const footballFans = ['Messi', 'Ronaldo']; 
+const allFans = [...cricketFans, ...footballFans]
+console.log(allFans)
+
+
+const zomato = ['pasta', 'pizza']
+const swiggy = ['paneer', 'poha']
+const allDish = [...zomato, ...swiggy]
+console.log(allDish)
+
+
+const addToCartArrow = (...argument)=>{ 
+    let total = 0; 
+    for(let i=0; i<argument.length; i++){ 
+        total += argument[i]; 
+    } 
+    return total; 
+} 
+console.log(addToCartArrow(2,5,2,4))
+
+
+const getFollowersSummary = (...count)=>{
+    let total = 0
+    for(i of count)
+        total += i; 
+    return total
+}
+console.log(getFollowersSummary(2,3,1))
+console.log(getFollowersSummary(2,8,1,0))
+console.log(getFollowersSummary())
+</script>
+</html>

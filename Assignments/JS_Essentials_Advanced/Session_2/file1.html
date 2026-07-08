@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+    const userName = "krish" 
+    const followers = 100
+    const isVerified = false
+    console.log(userName, followers, isVerified)
+
+    var foodDelivery = "Zomato"
+    var foodDelivery2 = foodDelivery
+    foodDelivery = "Swiggy"
+    console.log(foodDelivery, foodDelivery2)
+
+    // const Max_posts = 100
+    // Max_posts = 200 // TypeError
+
+    const favioriteSongs = ["Hello", "ABC", "XYZ"]
+    favioriteSongs.push("RSQ")
+    console.log(favioriteSongs) // const prevents reassignmnet, when we push or pop, we mutate the values and not reassign the whole array.
+
+    const spotifyProfile = {
+        username: "krish",
+        playlist: ["a","b","c"],
+        isPremium: true
+    }
+    console.log(spotifyProfile.playlist)
+
+    // ----
+
+    let user1 = "Priya"
+    let user2 = user1
+    user1 = "Riya"
+    console.log(user1, user2)
+
+    let favApp1 = ["Insta", "Spotify"]
+    let favApp2 = favApp1
+    favApp1.push("Zomato")
+    console.log(favApp1, favApp2) 
+    // Primitive type variables store value in stack memory and thus creates seperate copy, for each variable declared.
+    // Reference type stores pointers/reference in heap memory and both of them point to same array in memory location
+
+    let favFood = 'pizza'
+    let favFoodCopy = favFood
+    favFood = 'burger'
+    console.log(favFood, favFoodCopy)
+    let zomatoUser = {city: "surat"}
+    let newUser = zomatoUser
+    newUser.city = "mumbai"
+    console.log(zomatoUser, newUser)
+    // Similar to arrays, objects are also stored in heap memory as pointers that point to same object location in memory.
+
+    function showProfile(name, followers, isPremium){
+        followers = ""
+        console.log(typeof(followers))
+        followers = Number()
+        console.log(typeof(followers))
+    };
+    showProfile("krish", 200, true)
+
+    function displayProfile(userName, followers){
+        console.log(`${userName} has ${followers} followers`)
+    }
+    displayProfile("krish", 100)
+
+
+</script>
+</html>

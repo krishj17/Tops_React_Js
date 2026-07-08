@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="playlist.css">
+    <title>Document</title>
+</head>
+<body>
+    
+    <div id="container">
+        <h1>Spotify</h1>
+        <div id="formSection">
+            <!-- The header text will change depending on mode -->
+            <h2 id="formTitle">Create Playlist</h2>
+            <div>
+                <form id="form">
+                    <input id="name" name="name" type="text" placeholder="name">
+                    <textarea id="desc" name="desc" cols="30" rows="3" placeholder="description"></textarea>
+                    <!-- Changed text to "Submit" since it will handle both Create and Save actions -->
+                    <button id="createBtn" type="button">Submit</button>
+                </form>
+            </div>
+        </div>
+        <div id="playlistSection">
+            <h2>Playlists</h2>
+            <div id="playlistContainer">
+                <div class="card">
+                    <div class="titlePart">
+                        <h4>Title</h4>  
+                        <div>
+                            <button class="updateBtn" onclick="updatePlaylist()">Update</button>
+                            <button class="deleteBtn" onclick="DeletePlaylist()">Delete</button>
+                        </div>
+                    </div>
+                    <p>some description here and there over and over</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+const playlists = [
+{name: 'hello', description: 'new playlist'}, 
+{name: 'teha', description: 'acnonac'}
+]
+
+let editIndex = null;
+
+document.querySelector("#createBtn").addEventListener("click", ()=>{
+    const form = document.querySelector("#form")
+    const formData = new FormData(form);
+
+    if (editIndex !== null) {
+        playlists[editIndex].name = formData.get('name');
+        playlists[editIndex].description = formData.get('desc');
+
+        editIndex = null;
+        document.querySelector("#formTitle").innerText = "Create Playlist";
+        document.querySelector("#createBtn").innerText = "Submit";
+    } else {
+        playlists.push({name:formData.get('name'), description:formData.get('desc')})
+    }
+
+    console.log(playlists);
+    form.reset();
+    populatePlaylists();
+});
+
+function updatePlaylist(el){
+    console.log("update", el)
+    const card = el.closest('.card')
+    console.log(card)
+
+    const idx = card.dataset['id'];
+    editIndex = idx;
+
+    const currentPlaylist = playlists[idx];
+    
+    document.querySelector("#name").value = currentPlaylist.name;
+    document.querySelector("#desc").value = currentPlaylist.description;
+
+    document.querySelector("#formTitle").innerText = "Update Playlist";
+    document.querySelector("#createBtn").innerText = "Save Changes";
+}
+
+function DeletePlaylist(el){
+    const card = el.closest('.card')
+    const idx = card.dataset['id']
+    playlists.splice(idx, 1);
+
+    if (editIndex == idx) {
+        editIndex = null;
+        document.querySelector("#form").reset();
+        document.querySelector("#formTitle").innerText = "Create Playlist";
+        document.querySelector("#createBtn").innerText = "Submit";
+    }
+    
+    populatePlaylists();
+}
+
+function populatePlaylists(){
+    const playlistContainer = document.querySelector("#playlistContainer");
+    let str = "";
+    playlists.forEach((item, i)=>{
+        str += `
+            <div class="card" data-id="${i}">
+                <div class="titlePart">
+                    <h4>${item.name}</h4>
+                    <div>
+                        <button class="updateBtn" onclick="updatePlaylist(this)">Update</button>
+                        <button class="deleteBtn" onclick="DeletePlaylist(this)">Delete</button>
+                    </div>
+                </div>
+                <p>${item.description}</p>
+            </div>
+        `;
+    })
+    playlistContainer.innerHTML = str;
+};
+populatePlaylists();
+
+</script>
+</html>

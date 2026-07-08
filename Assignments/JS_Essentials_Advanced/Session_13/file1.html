@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+
+function validateSpotifyURL(url){
+    try {
+        if(!url.startsWith("https://open.spotify.com/")){
+            throw new Error("Invalid Spotify URL");
+        }
+    } catch (error) { console.error(error) }
+};
+validateSpotifyURL("abc")
+
+
+function validateUsername(username){
+    try {
+        if(!/^[a-zA-Z0-9]+$/.test(username)){
+            throw new Error("Invalid Username");
+        }
+    } catch (error) { console.error(error) }
+};
+validateUsername('abc#')
+
+
+function parseJsonString(string){   
+    try {
+        console.log(JSON.parse(string))
+    } catch (error) { 
+        console.error("Invalid product data") 
+    } finally {
+        console.log("Parsing attempt finished")
+    }
+};
+parseJsonString('{"name":"Shoes","price:999}')
+
+
+function checkPlaylistURL(url){
+    try {
+        if(!url.startsWith("https://open.spotify.com/")){
+            throw new Error("Invalid Spotify URL");
+        }
+    } catch (error) { 
+        console.error(error) 
+    } finally {
+        console.log("Validation complete")
+    }
+}
+checkPlaylistURL("abc")
+
+
+function checkPaymentAmount(amount){
+    try {
+        if(amount <= 0){
+            throw new Error("Amount must be positive");
+        }
+        console.log("Payment accepted");
+    } catch (error) { 
+        console.error(error) 
+    }
+}
+checkPaymentAmount(20)
+checkPaymentAmount(-20)
+
+
+function getOrderTotal(items){
+    try {
+        items.forEach(item => {
+            if(item.price <= 0){
+                throw new Error("Invalid item price");
+            }
+        });
+    } catch (error) { 
+        console.error(error) 
+    }
+}
+getOrderTotal([{name:"brush", price:200}, {name:"paste", price:-100}])
+
+
+let user;
+try {
+    console.log(user.name);
+} catch (e) {
+    // handle error
+    console.error("User data not found")
+}
+
+
+function formatFollowers(count) { 
+    try { 
+        if(count < 0) 
+            throw new Error('Negative count'); 
+        return count + ' followers'; 
+    } catch(e) { 
+        return e.message; 
+    } 
+}
+console.log(formatFollowers(-20))
+
+</script>
+</html>

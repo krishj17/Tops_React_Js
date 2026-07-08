@@ -1,0 +1,8 @@
+Q: Briefly explain (in 2-3 sentences) what event flow is in the DOM, and give one example of how event bubbling could affect a shopping 
+cart app like Flipkart.
+
+Ans: Event flow is how browser tracks and looks for the event that occurs. When you click a button, the browser moves from
+the outer elements straight to the inner section where button is, and then again moves out. This is called event flow in DOM.
+Event bubbling happens when a parent element and chile elements have lets say click event listeners attached to them, so when 
+clicking a child element, the event listener of child is triggered, but as parent also has a click event listener, so it is triggered
+as well. We can visualize this bug with the example of delete button and go to details event on the card inside of flipkart cart area.

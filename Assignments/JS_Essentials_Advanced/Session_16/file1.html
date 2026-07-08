@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+
+const product = [
+    {name:"brush", price:200, isInStock:true},
+    {name:"paste", price:300, isInStock:false},
+    {name:"cream", price:100, isInStock:true}
+]
+const arrInStock = product.filter((p)=> p.isInStock == true)
+const formated = product.map((p)=> `Product: ${p.name}, Price: ₹${p.price}`)
+console.log(arrInStock);
+console.log(formated)
+
+
+const playlists = [
+    {name:"hello", isPublic: true},
+    {name:"world", isPublic: false},
+    {name:"byebye", isPublic: true}
+]
+const publicPlaylist = playlists.filter((p)=> p.isPublic == true)
+console.log(publicPlaylist);
+
+
+const post = [
+    {name:"hello", likes:20},
+    {name:"world", likes:25},
+    {name:"peace", likes:40},
+]
+const likeCount = post.map((p)=> p.likes)
+console.log(likeCount);
+
+
+const order = [
+    {id:1, clicks:30},
+    {id:3, clicks:50},
+    {id:5, clicks:20},
+]
+const totalClicks = order.reduce((acc, curr)=> acc + curr.clicks, 0)
+console.log(totalClicks)
+
+
+const video = [
+    {name:"hello", views:30000},
+    {name:"world", views:2000000},
+    {name:"byebye", views:1000}
+]
+const millionViews = video.find((v)=> v.views >= 1000000)
+console.log(millionViews)
+
+
+const restaurant = [
+    {name:"abc", cuisine:"chinese"},
+    {name:"mno", cuisine:"italian"},
+    {name:"xyz", cuisine:"indian"}
+]
+const chineseRest = restaurant.find((r)=> r.cuisine == "chinese")
+console.log(chineseRest)
+
+
+const cart = [
+    {name:"brush", price:200},
+    {name:"paste", price:300},
+    {name:"cream", price:50}
+]
+const sum = cart.map((i)=> i.price).reduce((acc, curr)=> acc + curr)
+console.log(sum)
+
+
+</script>
+</html>

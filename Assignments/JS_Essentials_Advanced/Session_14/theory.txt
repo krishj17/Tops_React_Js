@@ -1,0 +1,3 @@
+Spliting utility function in different files helps we in organizing our code, structure common functionality together
+and moreover access them in other files by importing them whenever needed, reducing the need to recreate the logic over and over.
+This directly helps us scale the app codebase, improve readability and helps us maintain the codebase as it grows in future.

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="restaurant.css">
+</head>
+<body>
+    
+    <div id="container">
+        <h1>Zomato</h1>
+        <div id="formSection">
+            <h2 id="formTitle">Add Restaurant</h2>
+            <div>
+                <form id="form">
+                    <input id="name" name="name" type="text" placeholder="name">
+                    <input id="cuisine" name="cuisine" type="text" placeholder="cuisine">
+                    <input id="rating" name="rating" type="text" placeholder="rating">
+                    <button id="submitBtn" type="button">Submit</button>
+                </form>
+            </div>
+        </div>
+        <div id="restaurantSection">
+            <h2>Restaurants</h2>
+            <div id="restaurantContainer"></div>
+        </div>
+    </div>
+</body>
+<script>
+const restaurants = [
+{name: 'Paradise', cuisine: 'Biryani', rating: '4.5'}, 
+{name: 'Chaitanya', cuisine: 'Maharashtrian', rating: '4.2'}
+]
+
+let editIndex = null;
+
+document.querySelector("#submitBtn").addEventListener("click", ()=>{
+    const form = document.querySelector("#form")
+    const formData = new FormData(form);
+    
+    if(editIndex !== null){
+        restaurants[editIndex].name = formData.get('name');
+        restaurants[editIndex].cuisine = formData.get('cuisine');
+        restaurants[editIndex].rating = formData.get('rating');
+        editIndex = null;
+        document.querySelector("#formTitle").innerText = "Add Restaurant";
+    } else {
+        restaurants.push({
+            name: formData.get('name'), 
+            cuisine: formData.get('cuisine'), 
+            rating: formData.get('rating')
+        })
+    }
+    
+    console.log(restaurants);
+    form.reset();
+    populateRestaurants();
+});
+
+function updateRestaurant(el){
+    console.log("update", el)
+    const card = el.closest('.card')
+    const idx = card.dataset['id']
+    editIndex = idx;
+    
+    const current = restaurants[idx];
+    document.querySelector("#name").value = current.name;
+    document.querySelector("#cuisine").value = current.cuisine;
+    document.querySelector("#rating").value = current.rating;
+    
+    document.querySelector("#formTitle").innerText = "Update Restaurant";
+}
+
+function DeleteRestaurant(el){
+    const card = el.closest('.card')
+    const idx = card.dataset['id']
+    restaurants.splice(idx, 1);
+    
+    if(editIndex == idx){
+        editIndex = null;
+        document.querySelector("#form").reset();
+        document.querySelector("#formTitle").innerText = "Add Restaurant";
+    }
+    
+    populateRestaurants();
+}
+
+function populateRestaurants(){
+    const restaurantContainer = document.querySelector("#restaurantContainer");
+    let str = "";
+    restaurants.forEach((item, i)=>{
+        str += `
+            <div class="card" data-id="${i}">
+                <div class="titlePart">
+                    <h4>${item.name}</h4>
+                    <div>
+                        <button class="updateBtn" onclick="updateRestaurant(this)">Update</button>
+                        <button class="deleteBtn" onclick="DeleteRestaurant(this)">Delete</button>
+                    </div>
+                </div>
+                <p>Cuisine: ${item.cuisine}</p>
+                <p>Rating: ⭐${item.rating}</p>
+            </div>
+        `;
+    })
+    restaurantContainer.innerHTML = str;
+};
+populateRestaurants();
+
+</script>
+</html>

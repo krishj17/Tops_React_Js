@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+setTimeout(()=>{
+    console.log('Loading your feed...')
+    setTimeout(()=>{
+        console.log('Feed loaded!')
+    }, 2000)
+}, 2000)
+
+
+console.log('Feed loaded!')
+setTimeout(()=>{
+    console.log('Content loaded!')
+}, 2000)
+
+
+function callback(message){ console.log(message) }
+function placeOrder(item, callback){
+    setTimeout(()=>{
+        callback(`Your ${item} is being prepared`)
+    }, 1000)
+}
+placeOrder('burger', callback)
+
+
+function callback(message){ console.log(message) }
+async function fetchSongLyrics(song, callback){
+    setTimeout(()=>{
+        const lyrics = "abcdefgh"
+        callback(`Lyrics for ${song} -> ${lyrics}`)
+    }, 1000)
+}
+fetchSongLyrics('hello', callback)
+
+
+const getFollowersCount = new Promise((resolve)=> {
+    let count = Math.floor(Math.random() * (5000 - 1000 + 1)) + 1000
+    resolve(count)
+})
+getFollowersCount.then((count)=> console.log(`You have ${count} new followers`))
+
+
+function getOrderStatus(orderId){
+    return new Promise((resolve, reject)=>{
+        setTimeout(()=>{
+            if(orderId%2 == 0) resolve('Order Delivered')
+            else reject('Order not found xyz')
+        }, 1500)
+    })
+};
+getOrderStatus(20).then((msg)=>{
+    console.log(msg)
+});
+
+
+const productsDb = ['tv', 'pen', 'pencil', 'mobile', 'towel'];
+function searchProductsCallback(searchTerm, callback) {
+    setTimeout(() => {
+        const results = productsDb.filter(product => 
+            product.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+        callback(results);
+    }, 1000);
+}
+searchProductsCallback("towel", (results) => {
+    console.log(results);
+});
+
+
+function searchProductsPromise(searchTerm) {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            const results = productsDb.filter(product => 
+                product.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+            resolve(results);
+        }, 1000);
+    });
+}
+searchProductsPromise("pen").then((results) => {
+    console.log(results);
+});
+
+
+</script>
+</html>

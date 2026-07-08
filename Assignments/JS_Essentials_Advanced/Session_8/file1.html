@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+</body>
+<script>
+const playlist = [
+    {name:"abc", creator:"krish", numberOfSongs:4},
+    {name:"pqr", creator:"harsh", numberOfSongs:9},
+    {name:"xyz", creator:"mihir", numberOfSongs:6}
+]
+console.log(playlist)
+
+
+playlist.push({name:"mno", creator:"punit", numberOfSongs:2})
+console.log(playlist)
+
+
+playlist.push({name:"rst", creator:"harry", numberOfSongs:5, genre:"blue"})
+playlist.pop()
+console.log(playlist)
+
+
+playlist.pop()
+console.log(playlist)
+
+
+const cart = [
+    {productName:"brush", price:200, quantity:3}, {productName:"paste", price:300, quantity:1},
+    {productName:"cream", price:100, quantity:3}, {productName:"pencil", price:20, quantity:5},
+]
+cart.forEach((item)=> console.log(item.productName, item.price * item.quantity))
+
+
+playlist.splice(1, 1, {name:"new", creator:"krish", numberOfSongs:7})
+console.log(playlist)
+
+
+const movies = [
+    {title:"dune", year:2018, ratings:{imdb:5, rottenTomatoes:8}},
+    {title:"race", year:2022, ratings:{imdb:2, rottenTomatoes:3}},
+    {title:"abigail", year:2024, ratings:{imdb:5, rottenTomatoes:9}}
+]
+movies.forEach((movie)=> console.log(movie.title, movie.ratings.imdb))
+
+
+const orders = [
+    {
+        orderId:1, 
+        items:[{itemName:"brush", price:200}, {itemName:"paste", price:300}, {itemName:"pen", price:30}],
+        delivery:{address:"surat", status:"cancelled"}
+    },
+    {
+        orderId:2, 
+        items:[{itemName:"cream", price:100},{itemName:"paste", price:300}],
+        delivery:{address:"mumbai", status:"delivered"}
+    }
+]
+orders.forEach((order)=>{
+    totalPrice = order.items.reduce((total, curr) => total + curr.price, 0)
+    console.log(order.orderId, totalPrice)
+})
+
+
+const favApps = [
+    {title:"abc", url:"abc.com"}, {title:"qwe", url:"qwe.com"}, {title:"ert", url:"ert.com"}, 
+    {title:"asd", url:"asd.com"}, {title:"zxc", url:"zxc.com"},
+]
+favApps.splice(2, 1)
+favApps.unshift({title:"mnc", url:"mnc.com"})
+console.log(favApps)
+</script>
+</html>

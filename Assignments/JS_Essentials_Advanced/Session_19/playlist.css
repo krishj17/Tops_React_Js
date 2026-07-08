@@ -1,0 +1,96 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+#container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+#formSection, #playlistSection{
+    width: 300px;
+    background-color: antiquewhite;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid black;
+    padding: 10px;
+    border-radius: 20px;
+    gap: 10px;
+}
+#playlistSection {
+    align-items: flex-start;
+}
+
+#form{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#name, #desc {
+    background-color: whitesmoke;
+    color: navy;
+    padding: 5px;
+    border: none;
+    border-radius: 5px;
+}
+#name:focus, #desc:focus {
+    outline: none;
+}
+
+#createBtn{
+    padding: 10px 20px;
+    background-color: navy;
+    border-radius: 20px;
+    color: whitesmoke;
+    border: none;
+    width: max-content;
+    align-self: center;
+}
+#createBtn:hover {
+    background-color: whitesmoke;
+    color: navy;
+    border: 1px navy solid;
+}
+
+#playlistContainer{
+    width: 100%;
+}
+
+.card {
+    background-color: aqua;
+    padding: 5px;
+    border-radius: 10px;
+    width: 100%;
+    margin: 5px 0px;
+}
+.card h4{
+    text-decoration: underline;
+}
+.card p{
+    font-size: 14px;
+    font-style: italic;
+}
+
+.titlePart{
+    display: flex;
+    justify-content: space-between;
+}
+.updateBtn, .deleteBtn{
+    border: none;
+    padding: 3px 6px;
+    font-size: 11px;
+    border-radius: 50px;
+    background-color: blue;
+    color: whitesmoke;
+}
+.deleteBtn{
+    background-color: red;
+}

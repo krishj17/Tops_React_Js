@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <fieldset>
+        <legend>Save to LocalStorage</legend>
+        <input type="text" id="searchInput">
+        <button onclick="saveRecentSearch()">Save</button>
+    </fieldset>
+
+    <fieldset>
+        <legend>Add Zomato restaurants</legend>
+        <input type="text" id="restaurantInput">
+        <button onclick="saveRestaurant()">Save</button>
+        <button onclick="localStorage.removeItem('restaurants'); populate([])">Remove All</button>
+        <div id="restaurantList"></div>
+    </fieldset>
+
+    <fieldset>
+        <legend>Flipkart Wishlist</legend>
+        <div id="wishlistCont"></div>
+    </fieldset>
+
+</body>
+<script>
+const products = {name:"abc", price:200, rating:2}
+console.log(JSON.stringify(products))
+
+
+const apps = ['zomato', 'swiggy', 'Dominos']
+console.log(JSON.stringify(apps))
+
+
+const jsonStr = '["abc", "xyz"]'
+console.log(JSON.parse(jsonStr))
+
+
+const arr = [];
+function saveRecentSearch(){
+    const searchInput = document.querySelector('#searchInput').value
+    arr.push(searchInput)
+    localStorage.setItem('recentSearches', JSON.stringify(arr))
+}
+
+
+let rest = localStorage.getItem('restaurants');
+if(rest==null){
+    rest = []
+} else {
+    rest = JSON.parse(rest)
+    populate(rest)
+}
+function populate(restaurants){
+    let str = ""
+    for(const rest of restaurants) str += `<span>-- ${rest}</span>`
+    document.querySelector('#restaurantList').innerHTML = str;
+}
+function saveRestaurant(){
+    const restaurantInput = document.querySelector('#restaurantInput').value;
+    rest.push(restaurantInput);
+    localStorage.setItem('restaurants', JSON.stringify(rest));
+    populate(rest);
+}
+
+
+(function getRecentSearches(){
+    const recentSearches = localStorage.getItem('recentSearches');
+    if(recentSearches==null){
+        console.log([])
+    } else{
+        console.log(JSON.parse(recentSearches))
+    }
+})();
+
+const wishlist = [{name:"brush", price:200}, {name:"cream", price:300}, {name:"paste", price:400}]
+window.onload = () => {
+    const wishlist = JSON.parse(localStorage.getItem('wishlist'));
+    let str = ""
+    wishlist.forEach(item => str += `<div>- ${item.name} - ₹${item.price}</div>`);
+    document.querySelector('#wishlistCont').innerHTML = str
+}
+
+
+let movies = ['Jawan', 'Pathaan', 'Dunki'];
+localStorage.setItem('movies', JSON.stringify(movies));
+let saved = localStorage.getItem('movies');
+let arr2 = JSON.parse(saved);    
+console.log(arr2);
+
+
+
+
+</script>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+const songs = [
+    {title:"dune", artist:"hans", duration:3.11},
+    {title:"hello", artist:"adale", duration:3.41},
+    {title:"got", artist:"ramin", duration:2.10},
+    {title:"hello", artist:"hans", duration:3.13},
+    {title:"hotd", artist:"ramin", duration:3.14}
+]
+console.table(songs)
+
+
+const orders =[
+    {orderId:1, itemName:"chinese", price:200},
+    {orderId:2, itemName:"pasta", price:300},
+    {orderId:3, itemName:"dosa", price:400},
+    {orderId:4, itemName:"burger", price:500},
+    {orderId:5, itemName:"pizza", price:600},
+]
+console.table(orders)
+
+
+function addToCart(productName, quantity){
+    if(quantity == 0)
+        console.warn("Qty is 0")
+    else if(quantity < 0)
+        console.error("Oty < 0")
+    else
+        console.log("Order Placed")
+}
+addToCart("pizza", 0)
+addToCart("pizza", -2)
+addToCart("pizza", 2)
+
+
+function placeOrder() {
+    confirmOrder();
+}
+function confirmOrder() {
+    processPayment();
+}
+function processPayment() {
+    throw new Error("Payment failed");
+}
+placeOrder();
+//Process payment caused the error.
+
+
+function getUser() {
+    return fetchUser();
+}
+function fetchUser() {
+    return JSON.parse(undefined);
+}
+getUser();
+// Error occured at fetchUser function at 100th line.
+
+
+</script>
+</html>

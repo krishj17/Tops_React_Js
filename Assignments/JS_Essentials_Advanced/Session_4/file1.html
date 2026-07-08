@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+    let favApp = ['yt', 'chrome', 'moto', 'coc', 'insta']
+    for(let app of favApp){
+        console.log(app)
+    }
+
+
+    const playlist = ['hello', 'abc', 'xyz', 'lala', 'qwerty']
+    for(let i=0; i<playlist.length; i++){
+        console.log(playlist[i])
+    }
+
+
+    const teams = ['india', 'australia', 'usa']
+    let i = 0;
+    while(i<teams.length){
+        console.log(teams[i]);
+        i++;
+    }
+
+
+    const usernames = ['krish', 'mohit', 'rohit']
+    let u = 0;
+    while(u<usernames.length){
+        console.log(usernames[u].toUpperCase());
+        u++;
+    }
+
+
+    const songs = ['kesaria', 'abc', 'xyz']
+    let s = 0
+    do {
+        console.log(`${s}: ${songs[s]}`)
+        s++;
+    } while(s < songs.length);
+
+
+    const Status = ['Pending', 'Out for delivery', 'Delivered']
+    let st = 0
+    do {
+        console.log(`Order Status: ${Status[st]}`)
+        st++;
+    } while(st < Status.length);
+
+
+    const products = [{name:"abc", price:2000}, {name:"xyz", price:200}]
+    for(p of products) console.log(p.name)
+
+
+    const prices = [200,300,400]
+    let total = 0
+    for(p of prices) total+=p
+    console.log(total)
+
+
+    const contacts = ['krish', 'yash', 'mihir', 'manthan', 'punit']
+    contacts.forEach((contact)=> console.log(`Sending hi to ${contact} on Whatsapp!`))
+
+
+    const circ_teams = ['MI', 'CSK', 'RCB', 'GT']
+    circ_teams.forEach((team)=> console.log(`GO ${team}`))
+</script>
+</html>

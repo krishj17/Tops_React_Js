@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <fieldset>
+        <legend>Song Cards</legend>
+        <div id="parent">
+            <div class="card">
+                <div>Title 1</div>
+                <button>X</button>
+            </div>
+            <div class="card">  
+                <div>Title 2</div>
+                <button>X</button>
+            </div>
+            <div class="card">
+                <div>Title 3</div>
+                <button id="btn">X</button>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>Favorite Songs</legend>
+        <div id="favParent">
+            <div class="card">
+                <div>Song 1</div>
+                <button>Remove</button>
+            </div>
+            <div class="card">  
+                <div>Song 2</div>
+                <button>Remove</button>
+            </div>
+            <div class="card">
+                <div>Song 3</div>
+                <button>Remove</button>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>Products</legend>
+        <div id="productsParent">
+            <div>
+                <button id="addBtn">Add Product</button>
+            </div>
+            <div id="productCont">
+                <div class="card">
+                    <div>Product 1</div>
+                    <button>Remove</button>
+                </div>
+                <div class="card">  
+                    <div>Product 2</div>
+                    <button>Remove</button>
+                </div>
+                <div class="card">
+                    <div>Product 3</div>
+                    <button>Remove</button>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>Instagram Stories</legend>
+        <div id="storiesParent">
+            <div class="card">
+                <div>Story 1</div>
+                <button>X</button>
+            </div>
+            <div class="card">  
+                <div>Story 2</div>
+                <button>X</button>
+            </div>
+            <div class="card">
+                <div>Story 3</div>
+                <button>X</button>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>Notification Feed</legend>
+        <div>
+            <button id="loadBtn">Load New Notification</button>
+        </div>
+        <div id="feedParent">
+            <div class="card">
+                <div>New video uploaded by Creator A</div>
+                <button>Dismiss</button>
+            </div>
+            <div class="card">  
+                <div>Creator B is live now</div>
+                <button>Dismiss</button>
+            </div>
+            <div class="card">
+                <div>You got a new reply to your comment</div>
+                <button>Dismiss</button>
+            </div>
+        </div>
+    </fieldset>
+
+</body>
+<script>
+
+document.querySelector("#parent").addEventListener("click", (e)=>{
+    if(e.target.tagName == "BUTTON"){
+        document.querySelector("#parent").removeChild(e.target.closest('.card'))
+    }    
+});
+
+
+document.querySelector("#favParent").addEventListener("click", (e)=>{
+    if(e.target.tagName == "BUTTON"){
+        document.querySelector("#favParent").removeChild(e.target.closest('.card'))
+    }    
+});
+
+
+let productId = 4;
+document.querySelector("#productCont").addEventListener("click", (e)=>{
+    if(e.target.tagName == "BUTTON"){
+        document.querySelector("#productCont").removeChild(e.target.closest('.card'))
+    }    
+});
+document.querySelector("#addBtn").addEventListener("click", ()=>{
+    const div = document.createElement('div')
+    div.classList.add('card')
+    div.innerHTML = `<div>Product ${productId}</div><button>Remove</button>`;
+    document.querySelector("#productCont").appendChild(div);
+    productId++;
+});
+
+
+document.querySelector("#storiesParent").addEventListener("click", (e) => {
+    if (e.target.tagName == "BUTTON") {
+        document.querySelector("#storiesParent").removeChild(e.target.closest('.card'));
+    }    
+});
+
+
+document.querySelector("#feedParent").addEventListener("click", (e) => {
+    if (e.target.tagName == "BUTTON") {
+        const card = e.target.closest('.card');
+        card.style.transition = "opacity 0.4s ease";
+        card.style.opacity = "0";
+        setTimeout(() => {
+            document.querySelector("#feedParent").removeChild(card);
+        }, 400);
+    }    
+});
+let notificationId = 1;
+document.querySelector("#loadBtn").addEventListener("click", () => {
+    const div = document.createElement('div');
+    div.classList.add('card');
+    div.innerHTML = `<div>Dynamic Notification ${notificationId}</div><button>Dismiss</button>`;
+    document.querySelector("#feedParent").appendChild(div);
+    notificationId++;
+});
+
+
+</script>
+</html>

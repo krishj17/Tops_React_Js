@@ -1,0 +1,4 @@
+React uses virtual dom under the hood, which is a lightweight copy of the actual dom. Whenever a change is made by the user, or 
+an event occures, Instead of reloading the entire page, react uses this virtual dom to map out the exact areas where the changes
+are made, and then compares it with the actual dom, and thus only changes those specific areas, there by increases effeciency
+and provides smooth transition and changes. 

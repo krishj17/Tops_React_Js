@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="alert('Song added!')">Add to Playlist</button>
+
+    <button onclick="showSong()">Add Song</button>
+    <span id="songCont"></span>
+
+    <fieldset>
+        <legend>Onchange</legend>
+        <input type="text" onchange="console.log(this.value)">
+    </fieldset>
+
+    <fieldset>
+        <legend>Cuisine</legend>
+        <select onchange="DisplayCuisine(this)">
+            <option value="pasta">Pasta</option>
+            <option value="Cake">Cake</option>
+            <option value="Coco">Coco</option>
+        </select>
+        <span id="msgBox"></span>
+    </fieldset>
+
+    <fieldset>
+        <legend>Like Counter</legend>
+        <button onclick="this.innerHTML=Number(this.innerHTML)+1">0</button>
+    </fieldset>
+
+    <fieldset>
+        <legend>Add to cart</legend>
+        <div>
+            <h4>Products</h4>
+            <div><span>Brush</span><button class="addToCartBtn" data-val="Brush">Add to Cart</button></div>
+            <div><span>Paste</span><button class="addToCartBtn" data-val="Paste">Add to Cart</button></div>
+            <div><span>Table</span><button class="addToCartBtn" data-val="Table">Add to Cart</button></div>
+        </div>
+        <div>
+            <h4>Cart</h4>
+            <div id="cartCont"></div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>Delete Movie</legend>
+        <div>
+            <div id="1"><span>Dune</span><button class="deleteMovie" data-val="1">Remove</button></div>
+            <div id="2"><span>GOT</span><button class="deleteMovie" data-val="2">Remove</button></div>
+            <div id="3"><span>MadMax</span><button class="deleteMovie" data-val="3">Remove</button></div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>Mouse Coordinates</legend>
+        <div id="box" style="height: 100px; width: 100px; border: 2px solid red;">
+        </div>
+        <span id="coordinates"></span>
+    </fieldset>
+
+    <div class="product-card" onclick="console.log('parent')">
+        <h3>Product Name</h3>
+        
+        <!-- A dropdown inside the clickable card -->
+        <select class="quantity-dropdown" onclick="child(event)">
+            <option>1</option>
+            <option>2</option>
+        </select>
+    </div>
+    
+</body>
+<script>
+const songs = ["hello", "world", "cinne", "jake"]
+function showSong(){
+    let idx = Math.floor(Math.random() * songs.length)
+    document.querySelector('#songCont').textContent = songs[idx]
+}
+
+
+function DisplayCuisine(e){
+    document.querySelector('#msgBox').textContent = `You have selected: ${e.value}`;
+}
+
+
+document.querySelectorAll('.addToCartBtn').forEach((item)=> {
+    item.addEventListener('click', (e)=>{
+        console.log(e.target.dataset.val)
+        const span = document.createElement('div')
+        span.innerHTML = e.target.dataset.val
+        document.querySelector('#cartCont').appendChild(span)
+    })
+})
+
+document.querySelectorAll('.deleteMovie').forEach((item)=> {
+    item.addEventListener('click', (e)=>{
+        console.log(e.target.dataset.val)
+        document.getElementById(e.target.dataset.val).remove()
+    });
+});
+
+document.querySelector('#box').addEventListener('click', (e)=>{
+    document.querySelector('#coordinates').innerHTML = `X=${e.clientX} | Y=${e.clientY}`
+});
+
+
+function child(e){
+    console.log(e)
+    e.stopPropagation()
+    console.log('child')
+}
+
+</script>
+</html>
