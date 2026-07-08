@@ -1,0 +1,59 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+body {
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: black;
+}
+/* Simple dark mode styling toggle */
+body.dark-mode {
+    background-color: #121212;
+    color: white;
+}
+fieldset {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 2px solid black;
+    border-radius: 10px;
+    max-width: 450px;
+}
+body.dark-mode fieldset {
+    border-color: white;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+input {
+    padding: 5px;
+    width: 100%;
+}
+button {
+    padding: 5px 10px;
+    width: max-content;
+    cursor: pointer;
+}
+.error {
+    color: red;
+    font-size: 12px;
+    margin-top: -5px;
+}
+.card {
+    background-color: lightgray;
+    color: black;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.card a {
+    color: blue;
+    font-weight: bold;
+}

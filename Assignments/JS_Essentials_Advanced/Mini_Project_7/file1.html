@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <fieldset>
+        <legend>Theme Control</legend>
+        <button id="themeBtn" type="button">Toggle Theme</button>
+    </fieldset>
+
+    <fieldset>
+        <legend id="formTitle">Add Playlist Link</legend>
+        <form id="linkForm">
+            <input id="linkName" type="text" placeholder="Playlist Name (e.g., Chill Vibes)">
+            <div id="nameErr" class="error"></div>
+            
+            <input id="linkUrl" type="text" placeholder="URL (https://spotify.com... or https://youtube.com...)">
+            <div id="urlErr" class="error"></div>
+            
+            <button id="submitBtn" type="button">Submit Link</button>
+        </form>
+    </fieldset>
+
+    <fieldset>
+        <legend>Saved Playlist Links</legend>
+        <div id="linksContainer"></div>
+    </fieldset>
+
+</body>
+<script>
+let myPlaylists = JSON.parse(localStorage.getItem('myPlaylists')) || [];
+let editIndex = null;
+
+
+if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-mode');
+}
+
+
+document.querySelector("#themeBtn").addEventListener("click", () => {
+    document.body.classList.toggle('dark-mode');
+    const isDark = document.body.classList.contains('dark-mode');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+});
+
+
+function validateURL(url) {
+    return url.startsWith('https://') && url.includes('.');
+}
+
+function validateLink(url) {
+    return url.startsWith('https://') && (url.includes('spotify.com') || url.includes('youtube.com'));
+}
+
+
+function manageLink(linkObj, mode) {
+    if (mode === 'add') {
+        myPlaylists.push(linkObj);
+    } else if (mode === 'edit' && editIndex !== null) {
+        myPlaylists[editIndex] = linkObj;
+    }
+    localStorage.setItem('myPlaylists', JSON.stringify(myPlaylists));
+}
+
+
+document.querySelector("#submitBtn").addEventListener("click", () => {
+    const name = document.querySelector("#linkName").value.trim();
+    const url = document.querySelector("#linkUrl").value.trim();
+    
+    document.querySelector("#nameErr").innerText = name === "" ? "Name field cannot be blank" : "";
+    
+    let urlErrorText = "";
+    if (url === "") {
+        urlErrorText = "URL field cannot be blank";
+    } else if (!validateURL(url)) {
+        urlErrorText = "URL must start with https:// and contain a dot (.)";
+    } else if (!validateLink(url)) {
+        urlErrorText = "URL must contain spotify.com or youtube.com";
+    }
+    document.querySelector("#urlErr").innerText = urlErrorText;
+
+    if (name !== "" && urlErrorText === "") {
+        const linkObj = { name, url };
+        
+        if (editIndex !== null) {
+            manageLink(linkObj, 'edit');
+            editIndex = null;
+            document.querySelector("#formTitle").innerText = "Add Playlist Link";
+        } else {
+            manageLink(linkObj, 'add');
+        }
+        
+        document.querySelector("#linkForm").reset();
+        populateLinks();
+    }
+});
+
+
+function editPlaylistLink(index) {
+    editIndex = index;
+    const current = myPlaylists[index];
+    
+    document.querySelector("#linkName").value = current.name;
+    document.querySelector("#linkUrl").value = current.url;
+    document.querySelector("#formTitle").innerText = "Edit Playlist Link";
+}
+
+
+function deletePlaylistLink(index) {
+    myPlaylists.splice(index, 1);
+    localStorage.setItem('myPlaylists', JSON.stringify(myPlaylists));
+    
+    if (editIndex === index) {
+        editIndex = null;
+        document.querySelector("#linkForm").reset();
+        document.querySelector("#formTitle").innerText = "Add Playlist Link";
+    }
+    
+    populateLinks();
+}
+
+
+function populateLinks() {
+    const container = document.querySelector("#linksContainer");
+    let str = "";
+    myPlaylists.forEach((item, i) => {
+        str += `
+            <div class="card" data-id="${i}">
+                <div>
+                    <strong>${item.name}</strong><br>
+                    <a href="${item.url}" target="_blank">${item.url}</a>
+                </div>
+                <div>
+                    <button onclick="editPlaylistLink(${i})">Edit</button>
+                    <button onclick="deletePlaylistLink(${i})">Delete</button>
+                </div>
+            </div>
+        `;
+    });
+    container.innerHTML = str;
+}
+
+populateLinks();
+</script>
+</html>
