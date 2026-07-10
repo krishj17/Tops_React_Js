@@ -1,4 +1,4 @@
-import image from '../assets/image.png'
+import image from '../../assets/image.png'
 function MiniProfile() {
     const username = "Krish";
     return (
