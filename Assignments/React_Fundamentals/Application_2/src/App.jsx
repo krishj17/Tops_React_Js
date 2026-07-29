@@ -1,71 +1,39 @@
-import CartItem from "./Components/Session_4/CartItem";
-import LikeButton from "./Components/Session_4/LikeButton";
-import LoginForm from "./Components/Session_5/LoginForm";
-import MiniProfile from "./Components/Session_2/MiniProfile";
-import PlaylistAdder from "./Components/Session_5/PlaylistAdder";
-import ProductCard from "./Components/Session_3/ProductCard";
-import SearchBar from "./Components/Session_5/SearchBar";
-import SongVote from "./Components/Session_4/SongVote";
-import UserGreeting from "./Components/Session_2/UserGreeting";
-import UserProfile from "./Components/Session_3/UserProfile";
-import Ratings from "./Components/Session_4/Ratings";
-import image from "./assets/image.png";
-import Playlist from "./Components/Session_6/Playlist";
-import OrderStatus from "./Components/Session_6/OrderStatus";
-import FollowerList from "./Components/Session_6/FollowerList";
-import CartSummary from "./Components/Session_6/CartSummary";
+import { Route, Routes } from "react-router-dom";
+import { Session10Page, Session11Page, Session12Page, Session2Page, Session3Page, Session4Page, Session5Page, Session6Page, Session7Page, Session8Page, Session9Page 
+
+} from "./Components/SessionPages";
+import HomePage from "./Components/Session_9/HomePage";
+import DealsPage from "./Components/Session_9/DealsPage";
+import CartPage from "./Components/Session_9/CartPage";
+import NotFound from "./Components/Session_9/NotFound";
+
 
 function App() {
     return (
-        <div className="m-2 bg-amber-100">
-            <h1>Welcome to React JSX</h1>
-            <div className="border-2 border-blue-700 p-2 m-2">
-                <UserGreeting username="Krish" />
+        <>
+            <div>
+                Available routes: /session2, /session3, /session4, ...
             </div>
-            <div className="border-2 border-blue-700 p-2 m-2">
-                <MiniProfile />
-            </div>
-            <div className="border-2 border-blue-700 p-2 m-2">
-                <ProductCard productName="Tooth Brush" productPrice="500" />
-            </div>
-            <div className="border-2 border-blue-700 p-2 m-2">
-                <UserProfile username="Krish" followers="120" profilePic={image} />
-            </div>
-            <div className="border-2 border-blue-700 p-2 m-2">
-                <LikeButton />
-            </div>
-            <div className="border-2 border-blue-700 p-2 m-2">
-                <CartItem />
-            </div>
-            <div className="border-2 border-blue-700 p-2 m-2">
-                <SongVote />
-            </div>
-            <div className="border-2 border-blue-700 p-2 m-2">
-                <Ratings />
-            </div>
-            <div className="border-2 border-blue-700 p-2 m-2">
-                <h2>Search Products</h2>
-                <SearchBar />
-            </div>
-            <div className="border-2 border-blue-700 p-2 m-2">
-                <LoginForm />
-            </div>
-            <div className="border-2 border-blue-700 p-2 m-2">
-                <PlaylistAdder />
-            </div>
-            <div className="border-2 border-blue-700 p-2 m-2">
-                <Playlist songs={[{title:"hello", artist:"adele"}, {title:"all must choose", artist:"ramin djawadi"}]} />
-            </div>
-            <div className="border-2 border-blue-700 p-2 m-2">
-                <OrderStatus isDelivered={false} />
-            </div>
-            <div className="border-2 border-blue-700 p-2 m-2">
-                <FollowerList />
-            </div>
-            <div className="border-2 border-blue-700 p-2 m-2">
-                <CartSummary items={[{name:"brush", price:200}, {name:"paste", price:100}]} />
-            </div>
-        </div>
+            <Routes>
+                <Route path="/session2" element={<Session2Page/>} />
+                <Route path="/session3" element={<Session3Page/>} />
+                <Route path="/session4" element={<Session4Page/>} />
+                <Route path="/session5" element={<Session5Page/>} />
+                <Route path="/session6" element={<Session6Page/>} />
+                <Route path="/session7" element={<Session7Page/>} />
+                <Route path="/session8" element={<Session8Page/>} />
+                <Route path="/session9" element={<Session9Page/>}>
+                    <Route path="" element={<HomePage/>} />
+                    <Route path="deals" element={<DealsPage/>} />
+                    <Route path="cart" element={<CartPage/>} />
+                </Route>
+                <Route path="/session10" element={<Session10Page/>} />
+                <Route path="/session11" element={<Session11Page/>} />
+                <Route path="/session12" element={<Session12Page/>} />
+
+                <Route path="*" element={<NotFound/>} />
+            </Routes>
+        </>
     );
 }
 

@@ -1,0 +1,19 @@
+useEffect(() => { 
+    try{
+        fetch('https://jsonplaceholder.typicode.com/invalidurl')
+        .then(res => res.json())
+        .then(data => setData(data))
+        .catch(err => setError(true)); 
+    } catch(error){
+        console.log(error);
+    }
+}, []);
+
+return (
+    {
+        Error ? 
+            <p>Error</p>
+        :
+            null
+    }
+)
