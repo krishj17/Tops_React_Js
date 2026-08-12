@@ -1,0 +1,5 @@
+Custom hooks provides us with the ability to use a piece of code everywhere in our app where ever required.
+It essentially acts as a single source of truth, the concept highly followed in react. Thus making changes in the fetching 
+process or other part of the hook can easily be made in one place, instead of searching through different components.
+Here in our example of useFetchData, we can easily use the same hook in multiple components and get the results, instead of 
+creating the same in every comps.

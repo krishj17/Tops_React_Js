@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+.navlink.active {
+    color: red !important;
+}
