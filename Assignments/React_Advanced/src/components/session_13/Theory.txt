@@ -1,0 +1,4 @@
+The onSnapshot() function sets up a persistent, open connection between the app and Firestore that listens for any data updates. 
+Whenever a comment is added, modified, or deleted in the backend database, Firestore instantly pushes those specific changes to app. 
+The code catches this fresh data and immediately triggers setComments(). This automatically re-renders the table.
+

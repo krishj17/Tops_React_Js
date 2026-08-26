@@ -1,0 +1,7 @@
+Advantage: 
+Redux prevents unnecessary component re-renders. In Context API, whenever the cart updates, every component re-renders. 
+With Redux, a component only re-renders if the specific piece of data changes.
+
+Disadvantage: 
+Redux requires much more setup code for a simple feature. Instead of just creating a single context file with standard 
+useState, here you first have to configure a global store, create slices, export actions/reducers, and handle dispatches.

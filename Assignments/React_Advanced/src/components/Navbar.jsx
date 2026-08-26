@@ -14,6 +14,15 @@ function Navbar() {
                     <NavLink to={'/session7'} className="text-gray-600 hover:text-black navlink">session7</NavLink>
                     <NavLink to={'/session8'} className="text-gray-600 hover:text-black navlink">session8</NavLink>
                     <NavLink to={'/session9-10'} className="text-gray-600 hover:text-black navlink">session9&10</NavLink>
+                    <NavLink to={'/session11'} className="text-gray-600 hover:text-black navlink">session11</NavLink>
+                    <NavLink to={'/session12'} className="text-gray-600 hover:text-black navlink">session12</NavLink>
+                    <NavLink to={'/session13'} className="text-gray-600 hover:text-black navlink">session13</NavLink>
+                    <NavLink to={'/session14'} className="text-gray-600 hover:text-black navlink">session14</NavLink>
+                    <NavLink to={'/session15'} className="text-gray-600 hover:text-black navlink">session15</NavLink>
+                    <NavLink to={'/session16'} className="text-gray-600 hover:text-black navlink">session16</NavLink>
+                    <NavLink to={'/session17'} className="text-gray-600 hover:text-black navlink">session17</NavLink>
+                    <NavLink to={'/session18'} className="text-gray-600 hover:text-black navlink">session18</NavLink>
+                    <NavLink to={'/session19'} className="text-gray-600 hover:text-black navlink">session19</NavLink>
                 </div>
             </nav>  
         </>
